@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHER VISION | Real-Time Smart TV</title>
+  <style>
+    :root {
+      --bg-void: #04060c;
+      --cyan: #00f5d4;
+      --blue: #3a86ff;
+      --violet: #9b5de5;
+      --glass: rgba(10, 15, 28, 0.84);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --ambilight-1: #00f5d4;
+      --ambilight-2: #3a86ff;
+      --ambilight-3: #9b5de5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 10%, #0d152a 0%, var(--bg-void) 78%);
+      color: #f4f7ff;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 1rem 2rem;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0, 245, 212, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 245, 212, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Hero Header */
+    .hero-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      max-width: 720px;
+    }
+
+    .brand-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #ffffff, #a5f3fc, #c4b5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .watch-now-btn {
+      margin-top: 0.15rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 2rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #030712;
+      background: linear-gradient(135deg, var(--cyan), #38bdf8);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 0 26px rgba(0, 245, 212, 0.45), 0 8px 20px rgba(0, 0, 0, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .watch-now-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 0 38px rgba(0, 245, 212, 0.75), 0 12px 24px rgba(0, 0, 0, 0.6);
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #030712;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.5; }
+    }
+
+    /* Flat-Screen TV Stage */
+    .tv-stage {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 1080px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .ambilight-glow {
+      position: absolute;
+      inset: -20px;
+      background:
+        radial-gradient(circle at 25% 30%, var(--ambilight-1), transparent 55%),
+        radial-gradient(circle at 75% 35%, var(--ambilight-2), transparent 55%),
+        radial-gradient(circle at 50% 85%, var(--ambilight-3), transparent 60%);
+      filter: blur(52px);
+      opacity: 0.58;
+      z-index: -1;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+    }
+
+    .tv-stage.tv-off .ambilight-glow {
+      opacity: 0.03;
+    }
+
+    /* Ultra-Thin Flat Screen Bezel */
+    .tv-chassis {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 460px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05));
+      padding: 4px;
+      border-radius: 20px;
+      box-shadow:
+        0 28px 75px rgba(0, 0, 0, 0.88),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      position: relative;
+    }
+
+    /* TV Screen Container - Strict overflow & fitted grid layout */
+    .tv-screen {
+      width: 100%;
+      height: 100%;
+      background: #03050a;
+      border-radius: 17px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* Real Video Player Layer */
+    .video-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: #000;
+    }
+
+    #tvPlayerFrame,
+    #tvNativeVideo {
+      width: 100%;
+      height: 100%;
+      border: none;
+      object-fit: cover;
+      display: block;
+    }
+
+    #tvNativeVideo {
+      display: none;
+    }
+
+    /* Standby Screen */
+    .standby-screen {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0a0f1d 0%, #020306 100%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      gap: 0.6rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .tv-stage.tv-off .standby-screen {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .standby-clock {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 200;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .standby-hint {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    /* Top HUD Bar - Fits neatly inside screen width */
+    .tv-top-bar {
+      position: relative;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(180deg, rgba(3, 6, 14, 0.92) 0%, rgba(3, 6, 14, 0.45) 75%, transparent 100%);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      min-width: 0;
+    }
+
+    .tv-screen.hud-hidden .tv-top-bar {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px);
+    }
+
+    .tv-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      box-shadow: 0 0 8px #ff3b5c;
+      flex-shrink: 0;
+    }
+
+    /* Universal Search Form inside TV */
+    .tv-search-form {
+      flex: 1;
+      min-width: 0;
+      max-width: 540px;
+      display: flex;
+      align-items: center;
+      background: rgba(8, 13, 24, 0.9);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      border-radius: 999px;
+      padding: 0.25rem 0.3rem 0.25rem 0.85rem;
+      box-shadow: 0 0 20px rgba(0, 245, 212, 0.18);
+    }
+
+    .tv-search-form:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 26px rgba(0, 245, 212, 0.4);
+    }
+
+    .tv-search-input {
+      flex: 1;
+      min-width: 0;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 0.82rem;
+    }
+
+    .tv-search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .tv-search-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #030712;
+      border: none;
+      border-radius: 999px;
+      padding: 0.36rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tv-search-btn:hover {
+      opacity: 0.92;
+    }
+
+    .tv-clock {
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.85);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Center Click/Toast Area (Unobstructed Video View) */
+    .tv-center-area {
+      position: relative;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+    }
+
+    .now-playing-toast {
+      background: rgba(6, 10, 20, 0.84);
+      border: 1px solid rgba(0, 245, 212, 0.32);
+      backdrop-filter: blur(12px);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      max-width: 90%;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .now-playing-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .now-playing-toast strong {
+      color: var(--cyan);
+    }
+
+    /* Bottom Dock inside TV - Compact & Contained */
+    .tv-bottom-dock {
+      position: relative;
+      z-index: 15;
+      padding: 0.65rem 1rem 0.8rem;
+      background: linear-gradient(0deg, rgba(3, 6, 14, 0.95) 0%, rgba(3, 6, 14, 0.72) 75%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      min-width: 0;
+    }
+
+    .tv-screen.hud-hidden .tv-bottom-dock {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    .dock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      min-width: 0;
+    }
+
+    .dock-header span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .channel-card {
+      background: rgba(14, 21, 38, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 0.45rem 0.6rem;
+      cursor: pointer;
+      text-align: left;
+      color: #fff;
+      min-width: 0;
+      transition: all 0.2s ease;
+    }
+
+    .channel-card:hover {
+      background: rgba(24, 36, 66, 0.92);
+      border-color: rgba(0, 245, 212, 0.55);
+    }
+
+    .channel-card.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.24), rgba(58, 134, 255, 0.24));
+      border-color: var(--cyan);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.25);
+    }
+
+    .channel-card-num {
+      font-size: 0.62rem;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .channel-card-name {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.12rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ultra-Slim Pedestal Stand */
+    .tv-stand {
+      width: 220px;
+      height: 14px;
+      background: linear-gradient(180deg, #2a3347, #0b0f19);
+      clip-path: polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%);
+      margin-top: -1px;
+    }
+
+    .tv-stand-base {
+      width: 320px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, rgba(0, 245, 212, 0.65), transparent);
+      border-radius: 999px;
+    }
+
+    /* Floating Remote Control Dock */
+    .remote-dock {
+      position: relative;
+      z-index: 10;
+      margin-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(12, 17, 30, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .remote-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .remote-btn:hover {
+      background: rgba(0, 245, 212, 0.18);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+
+    .remote-btn.power-btn {
+      color: #ff5c7c;
+      border-color: rgba(255, 92, 124, 0.38);
+    }
+
+    @media (max-width: 768px) {
+      .tv-chassis {
+        aspect-ratio: auto;
+        height: 440px;
+        min-height: 440px;
+      }
+      .tv-status-pill,
+      .tv-clock {
+        display: none;
+      }
+      .channel-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .channel-card:nth-child(n+4) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Hero Section -->
+  <header class="hero-header">
+    <span class="brand-badge">Aether Vision // Live Web TV</span>
+    <h1 class="hero-title">Futuristic Flat-Screen Smart TV</h1>
+    <button id="watchNowBtn" class="watch-now-btn" type="button">
+      <span class="pulse-dot"></span>
+      Watch Now
+    </button>
+  </header>
+
+  <!-- Flat-Screen Television -->
+  <main id="tvStage" class="tv-stage">
+    <div class="ambilight-glow"></div>
+
+    <div class="tv-chassis">
+      <div class="tv-screen" id="tvScreen">
+
+        <!-- Real Playable Video Engine (YouTube Embed + Direct MP4 Support) -->
+        <div class="video-stage">
+          <iframe
+            id="tvPlayerFrame"
+            title="Aether TV Live Player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <video id="tvNativeVideo" controls autoplay playsinline></video>
+        </div>
+
+        <!-- Standby Screen -->
+        <div class="standby-screen" id="standbyScreen">
+          <div class="standby-clock" id="standbyClock">12:00</div>
+          <div class="standby-hint">Standby Mode — Press "Watch Now" or Power</div>
+        </div>
+
+        <!-- Top HUD Bar inside TV -->
+        <div class="tv-top-bar">
+          <div class="tv-status-pill">
+            <span class="live-dot"></span>
+            <span id="streamStatusText">LIVE STREAM</span>
+          </div>
+
+          <!-- Search Anything Form -->
+          <form id="tvSearchForm" class="tv-search-form" autocomplete="off">
+            <input
+              id="tvSearchInput"
+              class="tv-search-input"
+              type="text"
+              placeholder="Search anything to watch (movies, music, gaming, space, news, or paste a YouTube/MP4 URL)..."
+            />
+            <button class="tv-search-btn" type="submit">Watch</button>
+          </form>
+
+          <div class="tv-clock" id="tvClock">12:00 PM</div>
+        </div>
+
+        <!-- Center Status Toast -->
+        <div class="tv-center-area">
+          <div class="now-playing-toast visible" id="nowPlayingToast">
+            Now Playing: <strong id="nowPlayingLabel">Lofi Hip Hop Radio — Beats to Relax/Study</strong>
+          </div>
+        </div>
+
+        <!-- Bottom Channel Dock inside TV -->
+        <div class="tv-bottom-dock">
+          <div class="dock-header">
+            <span id="dockLabel">Live Channels • Click any channel or search above to watch</span>
+            <span id="hudHint">HUD Auto-Hides While Watching</span>
+          </div>
+          <div class="channel-strip" id="channelStrip"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="tv-stand"></div>
+    <div class="tv-stand-base"></div>
+  </main>
+
+  <!-- Remote Control Bar -->
+  <nav class="remote-dock" aria-label="TV Remote Control">
+    <button id="powerBtn" class="remote-btn power-btn" type="button">⏻ Power</button>
+    <button id="prevChBtn" class="remote-btn" type="button">◀ CH-</button>
+    <button id="nextChBtn" class="remote-btn" type="button">CH+ ▶</button>
+    <button id="toggleHudBtn" class="remote-btn" type="button">👁 Toggle HUD</button>
+    <button id="fullscreenBtn" class="remote-btn" type="button">⛶ Fullscreen</button>
+  </nav>
+
+  <script>
+    // Curated real playable live streams & 4K videos (YouTube embed IDs)
+    const presetChannels = [
+      {
+        num: "CH 01 • MUSIC",
+        title: "Lofi Hip Hop Live Radio",
+        type: "youtube-video",
+        videoId: "jfKfPfyJRdk",
+        colors: ["#00f5d4", "#3a86ff", "#9b5de5"]
+      },
+      {
+        num: "CH 02 • SPACE",
+        title: "NASA ISS Live Earth View",
+        type: "youtube-video",
+        videoId: "P9C25Un7xaM",
+        colors: ["#38bdf8", "#1d4ed8", "#7c3aed"]
+      },
+      {
+        num: "CH 03 • NEWS",
+        title: "Sky News 24/7 Live",
+        type: "youtube-video",
+        videoId: "9Auq9mYxFEE",
+        colors: ["#ef4444", "#3b82f6", "#1e293b"]
+      },
+      {
+        num: "CH 04 • NATURE",
+        title: "4K Coral Reef Aquarium",
+        type: "youtube-video",
+        videoId: "eKFTSSKCzWA",
+        colors: ["#06d6a0", "#0284c7", "#0f766e"]
+      },
+      {
+        num: "CH 05 • SCI-FI",
+        title: "Cyberpunk Rain City Ambience",
+        type: "youtube-video",
+        videoId: "8GW6sLrK40k",
+        colors: ["#f72585", "#7209b7", "#4cc9f0"]
+      }
+    ];
+
+    let currentChannelIndex = 0;
+    let isPoweredOn = true;
+    let hudPinned = false;
+    let hudTimer = null;
+    let toastTimer = null;
+
+    // Elements
+    const tvStage = document.getElementById("tvStage");
+    const tvScreen = document.getElementById("tvScreen");
+    const tvPlayerFrame = document.getElementById("tvPlayerFrame");
+    const tvNativeVideo = document.getElementById("tvNativeVideo");
+    const watchNowBtn = document.getElementById("watchNowBtn");
+    const tvSearchForm = document.getElementById("tvSearchForm");
+    const tvSearchInput = document.getElementById("tvSearchInput");
+    const channelStrip = document.getElementById("channelStrip");
+    const nowPlayingToast = document.getElementById("nowPlayingToast");
+    const nowPlayingLabel = document.getElementById("nowPlayingLabel");
+    const streamStatusText = document.getElementById("streamStatusText");
+    const dockLabel = document.getElementById("dockLabel");
+
+    const powerBtn = document.getElementById("powerBtn");
+    const prevChBtn = document.getElementById("prevChBtn");
+    const nextChBtn = document.getElementById("nextChBtn");
+    const toggleHudBtn = document.getElementById("toggleHudBtn");
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+    function showToast(label) {
+      nowPlayingLabel.textContent = label;
+      nowPlayingToast.classList.add("visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        nowPlayingToast.classList.remove("visible");
+      }, 4500);
+    }
+
+    function revealHudTemporarily() {
+      tvScreen.classList.remove("hud-hidden");
+      clearTimeout(hudTimer);
+      if (!hudPinned && document.activeElement !== tvSearchInput) {
+        hudTimer = setTimeout(() => {
+          if (!hudPinned && document.activeElement !== tvSearchInput) {
+            tvScreen.classList.add("hud-hidden");
+          }
+        }, 4500);
+      }
+    }
+
+    function setAmbilight(colors) {
+      document.documentElement.style.setProperty("--ambilight-1", colors[0]);
+      document.documentElement.style.setProperty("--ambilight-2", colors[1]);
+      document.documentElement.style.setProperty("--ambilight-3", colors[2]);
+    }
+
+    // Extract YouTube Video ID if user pastes a YouTube link
+    function extractYouTubeId(input) {
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = input.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    // Play a specific YouTube video ID
+    function playYouTubeVideo(videoId, title, colors = ["#00f5d4", "#3a86ff", "#9b5de5"]) {
+      tvNativeVideo.pause();
+      tvNativeVideo.style.display = "none";
+      tvPlayerFrame.style.display = "block";
+      tvPlayerFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+      streamStatusText.textContent = "NOW WATCHING";
+      setAmbilight(colors);
+      showToast(title);
+    }
+
+    // Play ANY search query directly inside the TV player
+    function playSearchQuery(query) {
+      const trimmed = query.trim();
+      if (!trimmed) return;
+
+      // 1. Check if user pasted a direct MP4/WebM video URL
+      if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
+        tvPlayerFrame.src = "";
+        tvPlayerFrame.style.display = "none";
+        tvNativeVideo.style.display = "block";
+        tvNativeVideo.src = trimmed;
+        tvNativeVideo.play();
+        streamStatusText.textContent = "DIRECT STREAM";
+        showToast(trimmed);
+        return;
+      }
+
+      // 2. Check if user pasted a YouTube video link
+      const ytId = extractYouTubeId(trimmed);
+      if (ytId) {
+        playYouTubeVideo(ytId, "Custom YouTube Stream");
+        return;
+      }
+
+      // 3. Otherwise, search & play real video results for ANY topic right inside the TV!
+      tvNativeVideo.pause();
+      tvNativeVideo.style.display = "none";
+      tvPlayerFrame.style.display = "block";
+      tvPlayerFrame.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(trimmed)}&autoplay=1&rel=0`;
+      streamStatusText.textContent = "SEARCH STREAM";
+      dockLabel.textContent = `Watching results for "${trimmed}" • Use player controls for next video`;
+      setAmbilight(["#00f5d4", "#8b5cf6", "#ec4899"]);
+      showToast(`"${trimmed}" (Playing Top Match)`);
+
+      // Deselect preset channel highlight
+      document.querySelectorAll(".channel-card").forEach((card) => card.classList.remove("active"));
+    }
+
+    function loadPresetChannel(index) {
+      currentChannelIndex = index;
+      const ch = presetChannels[index];
+      if (!ch) return;
+      dockLabel.textContent = "Live Channels • Click any channel or search above to watch";
+      playYouTubeVideo(ch.videoId, `${ch.num}: ${ch.title}`, ch.colors);
+      renderChannels();
+    }
+
+    function renderChannels() {
+      channelStrip.innerHTML = "";
+      presetChannels.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "channel-card" + (idx === currentChannelIndex ? " active" : "");
+        btn.innerHTML = `
+          <div class="channel-card-num">${ch.num}</div>
+          <div class="channel-card-name">${ch.title}</div>
+        `;
+        btn.addEventListener("click", () => {
+          if (!isPoweredOn) togglePower(true);
+          loadPresetChannel(idx);
+          revealHudTemporarily();
+        });
+        channelStrip.appendChild(btn);
+      });
+    }
+
+    // Search Form Submit
+    tvSearchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!isPoweredOn) togglePower(true);
+      const q = tvSearchInput.value.trim();
+      if (!q) return;
+      playSearchQuery(q);
+      tvSearchInput.blur();
+      revealHudTemporarily();
+    });
+
+    // Keep HUD visible while typing in search bar
+    tvSearchInput.addEventListener("focus", () => {
+      clearTimeout(hudTimer);
+      tvScreen.classList.remove("hud-hidden");
+    });
+
+    tvSearchInput.addEventListener("blur", () => {
+      revealHudTemporarily();
+    });
+
+    // Show HUD on mouse movement over TV
+    tvScreen.addEventListener("mousemove", revealHudTemporarily);
+    tvScreen.addEventListener("touchstart", revealHudTemporarily, { passive: true });
+
+    // Watch Now Button
+    watchNowBtn.addEventListener("click", () => {
+      if (!isPoweredOn) togglePower(true);
+      tvStage.scrollIntoView({ behavior: "smooth", block: "center" });
+      tvScreen.classList.remove("hud-hidden");
+      tvSearchInput.focus();
+    });
+
+    // Power Toggle
+    function togglePower(forceState) {
+      isPoweredOn = typeof forceState === "boolean" ? forceState : !isPoweredOn;
+      tvStage.classList.toggle("tv-off", !isPoweredOn);
+      powerBtn.textContent = isPoweredOn ? "⏻ Power" : "⏻ Turn On TV";
+      if (!isPoweredOn) {
+        tvPlayerFrame.src = "";
+        tvNativeVideo.pause();
+      } else {
+        loadPresetChannel(currentChannelIndex);
+        revealHudTemporarily();
+      }
+    }
+
+    powerBtn.addEventListener("click", () => togglePower());
+
+    // Channel Switchers
+    prevChBtn.addEventListener("click", () => {
+      if (!isPoweredOn) togglePower(true);
+      const next = (currentChannelIndex - 1 + presetChannels.length) % presetChannels.length;
+      loadPresetChannel(next);
+      revealHudTemporarily();
+    });
+
+    nextChBtn.addEventListener("click", () => {
+      if (!isPoweredOn) togglePower(true);
+      const next = (currentChannelIndex + 1) % presetChannels.length;
+      loadPresetChannel(next);
+      revealHudTemporarily();
+    });
+
+    // Toggle HUD Pin
+    toggleHudBtn.addEventListener("click", () => {
+      hudPinned = !hudPinned;
+      if (hudPinned) {
+        clearTimeout(hudTimer);
+        tvScreen.classList.remove("hud-hidden");
+        toggleHudBtn.textContent = "👁 HUD Pinned";
+      } else {
+        toggleHudBtn.textContent = "👁 Toggle HUD";
+        revealHudTemporarily();
+      }
+    });
+
+    // Fullscreen TV Screen
+    fullscreenBtn.addEventListener("click", () => {
+      if (!document.fullscreenElement) {
+        tvScreen.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    // Real-Time Clock
+    function updateClock() {
+      const now = new Date();
+      const str = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("tvClock").textContent = str;
+      document.getElementById("standbyClock").textContent = str;
+    }
+
+    // Boot
+    updateClock();
+    setInterval(updateClock, 1000);
+    loadPresetChannel(0);
+    revealHudTemporarily();
+  </script>
+</body>
+</html>
