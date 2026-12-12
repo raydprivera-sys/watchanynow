@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AETHER VISION | Real-Time Smart TV</title>
+  <title>AETHER VISION | Unlimited Flat-Screen Smart TV</title>
   <style>
     :root {
       --bg-void: #04060c;
       --cyan: #00f5d4;
       --blue: #3a86ff;
       --violet: #9b5de5;
-      --glass: rgba(10, 15, 28, 0.88);
+      --glass: rgba(10, 15, 28, 0.9);
       --glass-border: rgba(255, 255, 255, 0.16);
       --ambilight-1: #00f5d4;
       --ambilight-2: #3a86ff;
@@ -158,7 +158,6 @@
       position: relative;
     }
 
-    /* Structured Screen: Top Bar + 16:9 Video Box + Bottom Channel Dock */
     .tv-screen {
       width: 100%;
       background: #03050a;
@@ -169,7 +168,7 @@
       flex-direction: column;
     }
 
-    /* Top HUD Bar inside TV */
+    /* Top Search & Status Bar inside TV */
     .tv-top-bar {
       display: flex;
       align-items: center;
@@ -205,7 +204,7 @@
       flex-shrink: 0;
     }
 
-    /* Search Anything Form inside TV */
+    /* Universal Search Form inside TV */
     .tv-search-form {
       flex: 1;
       min-width: 0;
@@ -273,52 +272,20 @@
       overflow: hidden;
     }
 
-    #tvPlayerFrame,
+    #ytPlayerContainer,
+    #ytPlayerContainer iframe,
+    #archiveFrame,
     #tvNativeVideo {
       width: 100%;
       height: 100%;
       border: none;
-      object-fit: cover;
       display: block;
+      background: #000;
     }
 
+    #archiveFrame,
     #tvNativeVideo {
       display: none;
-    }
-
-    /* Loading Overlay during Search */
-    .search-loader {
-      position: absolute;
-      inset: 0;
-      z-index: 20;
-      background: rgba(4, 7, 15, 0.88);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.65rem;
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      color: var(--cyan);
-      text-align: center;
-      padding: 1rem;
-    }
-
-    .search-loader.active {
-      display: flex;
-    }
-
-    .spinner {
-      width: 30px;
-      height: 30px;
-      border: 3px solid rgba(0, 245, 212, 0.2);
-      border-top-color: var(--cyan);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
     }
 
     /* Standby Overlay */
@@ -358,14 +325,14 @@
       color: var(--cyan);
     }
 
-    /* Bottom Channel & Search Results Dock inside TV */
+    /* Bottom Channel & Search Controls inside TV */
     .tv-bottom-dock {
       padding: 0.65rem 0.85rem 0.75rem;
       background: #070b16;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
+      gap: 0.5rem;
       min-width: 0;
     }
 
@@ -374,30 +341,66 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
+      font-size: 0.68rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.8);
       min-width: 0;
     }
 
-    .dock-header span {
+    .dock-header span:first-child {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
+    .dock-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .dock-pill-btn {
+      background: rgba(0, 245, 212, 0.14);
+      border: 1px solid rgba(0, 245, 212, 0.4);
+      color: var(--cyan);
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .dock-pill-btn:hover {
+      background: rgba(0, 245, 212, 0.26);
+    }
+
     .channel-strip {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.45rem;
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.2rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 245, 212, 0.4) transparent;
+    }
+
+    .channel-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .channel-strip::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 212, 0.4);
+      border-radius: 999px;
     }
 
     .channel-card {
-      background: rgba(14, 21, 38, 0.9);
+      flex: 0 0 175px;
+      background: rgba(14, 21, 38, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 0.45rem 0.55rem;
+      padding: 0.48rem 0.65rem;
       cursor: pointer;
       text-align: left;
       color: #fff;
@@ -427,9 +430,9 @@
     }
 
     .channel-card-name {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      margin-top: 0.12rem;
+      margin-top: 0.14rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -498,11 +501,8 @@
       .tv-clock {
         display: none;
       }
-      .channel-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-      .channel-card:nth-child(n+4) {
-        display: none;
+      .channel-card {
+        flex: 0 0 150px;
       }
     }
   </style>
@@ -511,7 +511,7 @@
 
   <!-- Top Hero Section -->
   <header class="hero-header">
-    <span class="brand-badge">Aether Vision // Live Web TV</span>
+    <span class="brand-badge">Aether Vision // Unlimited Smart TV</span>
     <h1 class="hero-title">Futuristic Flat-Screen Smart TV</h1>
     <button id="watchNowBtn" class="watch-now-btn" type="button">
       <span class="pulse-dot"></span>
@@ -538,7 +538,7 @@
               id="tvSearchInput"
               class="tv-search-input"
               type="text"
-              placeholder="Search anything to watch (horror, anime, music, gaming, space)..."
+              placeholder="Search anything to watch (movies, horror, anime, songs, gaming, cartoons)..."
             />
             <button class="tv-search-btn" type="submit">Watch</button>
           </form>
@@ -548,20 +548,9 @@
 
         <!-- Dedicated 16:9 Video Viewport -->
         <div class="video-viewport">
-          <iframe
-            id="tvPlayerFrame"
-            title="Aether TV Player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen
-          ></iframe>
+          <div id="ytPlayerContainer"></div>
+          <iframe id="archiveFrame" title="Archive TV Player" allowfullscreen></iframe>
           <video id="tvNativeVideo" controls autoplay playsinline></video>
-
-          <!-- Search Loading Spinner -->
-          <div class="search-loader" id="searchLoader">
-            <div class="spinner"></div>
-            <div id="loaderText">Finding playable stream...</div>
-          </div>
 
           <!-- Standby Overlay -->
           <div class="standby-screen" id="standbyScreen">
@@ -570,11 +559,15 @@
           </div>
         </div>
 
-        <!-- Bottom Channel & Search Results Strip -->
+        <!-- Bottom Channel & Search Controls Strip -->
         <div class="tv-bottom-dock">
           <div class="dock-header">
             <span id="nowPlayingLabel">Now Playing: Lofi Hip Hop Live Radio</span>
-            <span id="resetChannelsBtn" style="cursor:pointer; color:var(--cyan); display:none;">↺ Reset Channels</span>
+            <div class="dock-actions">
+              <button id="prevResultBtn" class="dock-pill-btn" type="button" style="display:none;">⏮ Prev Video</button>
+              <button id="nextResultBtn" class="dock-pill-btn" type="button" style="display:none;">Next Video ⏭</button>
+              <button id="altSourceBtn" class="dock-pill-btn" type="button" style="display:none;">Switch to Archive TV</button>
+            </div>
           </div>
           <div class="channel-strip" id="channelStrip"></div>
         </div>
@@ -589,13 +582,14 @@
   <!-- Remote Control Dock -->
   <nav class="remote-dock" aria-label="TV Remote Control">
     <button id="powerBtn" class="remote-btn power-btn" type="button">⏻ Power</button>
-    <button id="prevChBtn" class="remote-btn" type="button">◀ CH-</button>
-    <button id="nextChBtn" class="remote-btn" type="button">CH+ ▶</button>
+    <button id="prevChBtn" class="remote-btn" type="button">◀ Prev</button>
+    <button id="nextChBtn" class="remote-btn" type="button">Next ▶</button>
     <button id="fullscreenBtn" class="remote-btn" type="button">⛶ Fullscreen</button>
   </nav>
 
+  <!-- Official YouTube IFrame API -->
+  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
-    // Default Preset Channels (Verified embeddable YouTube IDs)
     const defaultChannels = [
       {
         num: "CH 01 • MUSIC",
@@ -622,54 +616,26 @@
         colors: ["#06d6a0", "#0284c7", "#0f766e"]
       },
       {
-        num: "CH 05 • HORROR",
-        title: "Scary Horror Short Film",
-        videoId: "FUQhNGEu2KA",
-        colors: ["#dc2626", "#7f1d1d", "#1e1b4b"]
+        num: "CH 05 • SCI-FI",
+        title: "Cyberpunk Rain City",
+        videoId: "8GW6sLrK40k",
+        colors: ["#f72585", "#7209b7", "#4cc9f0"]
       }
     ];
 
-    // Curated fallback videos by keyword if public search APIs are rate-limited
-    const keywordFallbacks = [
-      { keys: ["horror", "scary", "ghost", "creepy", "thriller"], items: [
-        { num: "RESULT 01", title: "Lights Out — Horror Short", videoId: "FUQhNGEu2KA" },
-        { num: "RESULT 02", title: "The Smiling Man — Horror", videoId: "_u6Tt3GvbQw" },
-        { num: "RESULT 03", title: "Other Side of the Box", videoId: "OrOYvVf6tIM" },
-        { num: "RESULT 04", title: "Portrait of God — Horror", videoId: "BI9fKfJx5HI" },
-        { num: "RESULT 05", title: "Curve — Thriller Short", videoId: "2M73B87xG_g" }
-      ]},
-      { keys: ["anime", "cartoon", "animation"], items: [
-        { num: "RESULT 01", title: "Cyberpunk Edgerunners AMV", videoId: "OifiVCnFkYc" },
-        { num: "RESULT 02", title: "Lofi Anime Chill Mix", videoId: "jfKfPfyJRdk" },
-        { num: "RESULT 03", title: "Shelter — Official Animation", videoId: "fzQ6gRAEoy0" },
-        { num: "RESULT 04", title: "Puparia — Indie Anime Film", videoId: "CWnqX41JHuM" },
-        { num: "RESULT 05", title: "Astartes — Sci-Fi Animation", videoId: "O7hgjuFfn3A" }
-      ]},
-      { keys: ["game", "gaming", "minecraft", "roblox", "gameplay"], items: [
-        { num: "RESULT 01", title: "Minecraft 4K Shader Gameplay", videoId: "w6zLprHHZOk" },
-        { num: "RESULT 02", title: "Lofi Gaming Beats Live", videoId: "4xDzrJKXOOY" },
-        { num: "RESULT 03", title: "Cyberpunk 2077 4K RTX", videoId: "8GW6sLrK40k" },
-        { num: "RESULT 04", title: "Space Exploration 4K", videoId: "P9C25Un7xaM" },
-        { num: "RESULT 05", title: "Retro Synthwave Arcade", videoId: "4xDzrJKXOOY" }
-      ]}
-    ];
-
-    // Public Piped API instances for real-time YouTube search without needing an API key
-    const pipedInstances = [
-      "https://pipedapi.kavin.rocks",
-      "https://pipedapi.tokhmi.xyz",
-      "https://api.piped.projectsegfau.lt",
-      "https://pipedapi.moomoo.me"
-    ];
-
-    let activeList = [...defaultChannels];
-    let currentIndex = 0;
+    let ytPlayer = null;
+    let ytReady = false;
+    let currentChannelIndex = 0;
     let isPoweredOn = true;
+    let isSearchMode = false;
+    let lastQuery = "";
+    let archiveItems = [];
+    let archiveIdx = 0;
 
-    // DOM References
+    // Elements
     const tvStage = document.getElementById("tvStage");
-    const tvScreen = document.getElementById("tvScreen");
-    const tvPlayerFrame = document.getElementById("tvPlayerFrame");
+    const ytContainer = document.getElementById("ytPlayerContainer");
+    const archiveFrame = document.getElementById("archiveFrame");
     const tvNativeVideo = document.getElementById("tvNativeVideo");
     const watchNowBtn = document.getElementById("watchNowBtn");
     const tvSearchForm = document.getElementById("tvSearchForm");
@@ -677,10 +643,10 @@
     const channelStrip = document.getElementById("channelStrip");
     const nowPlayingLabel = document.getElementById("nowPlayingLabel");
     const streamStatusText = document.getElementById("streamStatusText");
-    const searchLoader = document.getElementById("searchLoader");
-    const loaderText = document.getElementById("loaderText");
-    const resetChannelsBtn = document.getElementById("resetChannelsBtn");
 
+    const prevResultBtn = document.getElementById("prevResultBtn");
+    const nextResultBtn = document.getElementById("nextResultBtn");
+    const altSourceBtn = document.getElementById("altSourceBtn");
     const powerBtn = document.getElementById("powerBtn");
     const prevChBtn = document.getElementById("prevChBtn");
     const nextChBtn = document.getElementById("nextChBtn");
@@ -698,184 +664,265 @@
       return match ? match[1] : null;
     }
 
-    function playVideoById(videoId, title, colors) {
-      tvNativeVideo.pause();
-      tvNativeVideo.style.display = "none";
-      tvPlayerFrame.style.display = "block";
-      // Use youtube-nocookie.com with standard single video ID (always supported)
-      tvPlayerFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
-      nowPlayingLabel.textContent = `Now Playing: ${title}`;
-      streamStatusText.textContent = "WATCHING";
-      setAmbilight(colors);
+    function showPlayerMode(mode) {
+      ytContainer.style.display = mode === "youtube" ? "block" : "none";
+      archiveFrame.style.display = mode === "archive" ? "block" : "none";
+      tvNativeVideo.style.display = mode === "mp4" ? "block" : "none";
+
+      if (mode !== "youtube" && ytReady && ytPlayer.stopVideo) {
+        ytPlayer.stopVideo();
+      }
+      if (mode !== "archive") {
+        archiveFrame.src = "";
+      }
+      if (mode !== "mp4") {
+        tvNativeVideo.pause();
+        tvNativeVideo.src = "";
+      }
     }
 
-    function selectItem(index) {
-      currentIndex = index;
-      const item = activeList[index];
-      if (!item) return;
-      playVideoById(item.videoId, item.title, item.colors || ["#00f5d4", "#8b5cf6", "#ec4899"]);
-      renderStrip();
+    // Initialize Official YouTube IFrame API
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new YT.Player("ytPlayerContainer", {
+        width: "100%",
+        height: "100%",
+        videoId: defaultChannels[0].videoId,
+        playerVars: {
+          autoplay: 1,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: () => {
+            ytReady = true;
+          },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.PLAYING && ytPlayer.getVideoData) {
+              const data = ytPlayer.getVideoData();
+              if (data && data.title) {
+                nowPlayingLabel.textContent = `Now Playing: ${data.title}`;
+              }
+            }
+          },
+          onError: () => {
+            // Automatically skip to the next video in search queue if one video restricts embedding
+            if (isSearchMode && ytReady && ytPlayer.nextVideo) {
+              ytPlayer.nextVideo();
+            }
+          }
+        }
+      });
+    };
+
+    function playPresetChannel(index) {
+      currentChannelIndex = index;
+      isSearchMode = false;
+      const ch = defaultChannels[index];
+      if (!ch) return;
+
+      showPlayerMode("youtube");
+      prevResultBtn.style.display = "none";
+      nextResultBtn.style.display = "none";
+      altSourceBtn.style.display = "none";
+      streamStatusText.textContent = "LIVE TV";
+      nowPlayingLabel.textContent = `Now Playing: ${ch.title}`;
+      setAmbilight(ch.colors);
+
+      if (ytReady && ytPlayer.loadVideoById) {
+        ytPlayer.loadVideoById(ch.videoId);
+      }
+      renderChannelCards();
     }
 
-    function renderStrip() {
+    function renderChannelCards() {
       channelStrip.innerHTML = "";
-      activeList.slice(0, 5).forEach((item, idx) => {
+      defaultChannels.forEach((ch, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "channel-card" + (idx === currentIndex ? " active" : "");
+        btn.className = "channel-card" + (!isSearchMode && idx === currentChannelIndex ? " active" : "");
         btn.innerHTML = `
-          <div class="channel-card-num">${item.num}</div>
-          <div class="channel-card-name">${item.title}</div>
+          <div class="channel-card-num">${ch.num}</div>
+          <div class="channel-card-name">${ch.title}</div>
         `;
         btn.addEventListener("click", () => {
           if (!isPoweredOn) togglePower(true);
-          selectItem(idx);
+          playPresetChannel(idx);
         });
         channelStrip.appendChild(btn);
       });
     }
 
-    // Fetch real YouTube video IDs for any search query via public Piped instances
-    async function searchYouTubeVideos(query) {
-      for (const baseUrl of pipedInstances) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 3500);
-          const res = await fetch(`${baseUrl}/search?q=${encodeURIComponent(query)}&filter=videos`, {
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const items = (data.items || [])
-            .filter((v) => v.type === "stream" && v.url && v.url.includes("v="))
-            .slice(0, 5)
-            .map((v, i) => {
-              const idMatch = v.url.match(/v=([a-zA-Z0-9_-]{11})/);
-              return {
-                num: `RESULT 0${i + 1}`,
-                title: v.title || `${query} Video ${i + 1}`,
-                videoId: idMatch ? idMatch[1] : null
-              };
-            })
-            .filter((v) => v.videoId);
-
-          if (items.length > 0) return items;
-        } catch (err) {
-          // Try next instance
+    // Fetch Internet Archive fallback catalog for full-length movies & shows
+    async function fetchArchiveCatalog(query) {
+      try {
+        const q = `(${query}) AND mediatype:(movies)`;
+        const url = `https://archive.org/advancedsearch.php?q=${encodeURIComponent(q)}&fl[]=identifier&fl[]=title&sort[]=downloads+desc&rows=12&page=1&output=json`;
+        const res = await fetch(url);
+        const data = await res.json();
+        archiveItems = ((data.response && data.response.docs) || [])
+          .filter((d) => d.identifier)
+          .map((d) => ({
+            id: d.identifier,
+            title: Array.isArray(d.title) ? d.title[0] : (d.title || query)
+          }));
+        archiveIdx = 0;
+        if (archiveItems.length > 0) {
+          altSourceBtn.style.display = "inline-block";
+          altSourceBtn.textContent = `Archive TV (${archiveItems.length})`;
         }
+      } catch (e) {
+        archiveItems = [];
       }
-      return null;
     }
 
-    async function handleSearch(query) {
-      const trimmed = query.trim();
-      if (!trimmed) return;
+    function playArchiveItem(idx) {
+      if (!archiveItems.length) return;
+      archiveIdx = (idx + archiveItems.length) % archiveItems.length;
+      const item = archiveItems[archiveIdx];
+      showPlayerMode("archive");
+      archiveFrame.src = `https://archive.org/embed/${encodeURIComponent(item.id)}?autoplay=1`;
+      streamStatusText.textContent = "ARCHIVE TV";
+      nowPlayingLabel.textContent = `Archive TV (${archiveIdx + 1}/${archiveItems.length}): ${item.title}`;
+    }
 
-      // 1. Direct MP4/WebM URL
-      if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
-        tvPlayerFrame.src = "";
-        tvPlayerFrame.style.display = "none";
-        tvNativeVideo.style.display = "block";
-        tvNativeVideo.src = trimmed;
-        tvNativeVideo.play();
-        nowPlayingLabel.textContent = `Direct Stream: ${trimmed}`;
-        streamStatusText.textContent = "DIRECT VIDEO";
+    // Unlimited Universal Search Handler
+    function searchAnything(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+      lastQuery = q;
+      isSearchMode = true;
+      renderChannelCards();
+
+      // 1. Direct MP4 / WebM video URL
+      if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(q)) {
+        showPlayerMode("mp4");
+        tvNativeVideo.src = q;
+        tvNativeVideo.play().catch(() => {});
+        streamStatusText.textContent = "DIRECT STREAM";
+        nowPlayingLabel.textContent = `Direct Video: ${q}`;
+        prevResultBtn.style.display = "none";
+        nextResultBtn.style.display = "none";
+        altSourceBtn.style.display = "none";
         return;
       }
 
       // 2. Direct YouTube URL
-      const ytId = extractYouTubeId(trimmed);
-      if (ytId) {
-        playVideoById(ytId, "Custom YouTube Video");
+      const directYtId = extractYouTubeId(q);
+      if (directYtId) {
+        showPlayerMode("youtube");
+        if (ytReady && ytPlayer.loadVideoById) {
+          ytPlayer.loadVideoById(directYtId);
+        }
+        streamStatusText.textContent = "YOUTUBE";
+        nowPlayingLabel.textContent = "Playing Custom YouTube Link";
+        prevResultBtn.style.display = "none";
+        nextResultBtn.style.display = "none";
+        altSourceBtn.style.display = "none";
         return;
       }
 
-      // 3. Real Keyword Search
-      loaderText.textContent = `Searching "${trimmed}"...`;
-      searchLoader.classList.add("active");
+      // 3. Unlimited YouTube Dynamic Search Playlist via Official IFrame JS API
+      showPlayerMode("youtube");
+      streamStatusText.textContent = "SEARCH STREAM";
+      nowPlayingLabel.textContent = `Searching & Playing: "${q}"...`;
+      setAmbilight(["#00f5d4", "#8b5cf6", "#ec4899"]);
 
-      const results = await searchYouTubeVideos(trimmed);
-      searchLoader.classList.remove("active");
+      prevResultBtn.style.display = "inline-block";
+      nextResultBtn.style.display = "inline-block";
+      altSourceBtn.style.display = "none";
 
-      if (results && results.length > 0) {
-        activeList = results;
-        resetChannelsBtn.style.display = "inline";
-        selectItem(0);
-        return;
+      if (ytReady && ytPlayer.loadPlaylist) {
+        ytPlayer.loadPlaylist({
+          listType: "search",
+          list: q,
+          index: 0
+        });
       }
 
-      // 4. Keyword Fallback Match if all public APIs are temporarily busy
-      const lower = trimmed.toLowerCase();
-      const matchedPack = keywordFallbacks.find((pack) =>
-        pack.keys.some((k) => lower.includes(k))
-      );
-
-      if (matchedPack) {
-        activeList = matchedPack.items;
-        resetChannelsBtn.style.display = "inline";
-        selectItem(0);
-      } else {
-        // Fallback to playing matching preset or first channel with notice
-        activeList = [...defaultChannels];
-        resetChannelsBtn.style.display = "none";
-        selectItem(0);
-        nowPlayingLabel.textContent = `Search busy — Paste any YouTube link above or pick a channel`;
-      }
+      // Preload Internet Archive movies/shows in background as an extra source
+      fetchArchiveCatalog(q);
     }
 
     // Form Submit
     tvSearchForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!isPoweredOn) togglePower(true);
-      handleSearch(tvSearchInput.value);
+      searchAnything(tvSearchInput.value);
       tvSearchInput.blur();
     });
 
-    // Reset back to default 5 channels
-    resetChannelsBtn.addEventListener("click", () => {
-      activeList = [...defaultChannels];
-      resetChannelsBtn.style.display = "none";
-      tvSearchInput.value = "";
-      selectItem(0);
+    // Skip to Next / Previous Video in Search Queue
+    nextResultBtn.addEventListener("click", () => {
+      if (archiveFrame.style.display === "block") {
+        playArchiveItem(archiveIdx + 1);
+      } else if (ytReady && ytPlayer.nextVideo) {
+        ytPlayer.nextVideo();
+      }
     });
 
-    // Watch Now Button
+    prevResultBtn.addEventListener("click", () => {
+      if (archiveFrame.style.display === "block") {
+        playArchiveItem(archiveIdx - 1);
+      } else if (ytReady && ytPlayer.previousVideo) {
+        ytPlayer.previousVideo();
+      }
+    });
+
+    // Switch between YouTube Search & Internet Archive Movies
+    altSourceBtn.addEventListener("click", () => {
+      if (archiveFrame.style.display === "block") {
+        searchAnything(lastQuery);
+      } else {
+        playArchiveItem(0);
+      }
+    });
+
+    // Watch Now CTA
     watchNowBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
       tvStage.scrollIntoView({ behavior: "smooth", block: "center" });
       tvSearchInput.focus();
     });
 
-    // Power Toggle
+    // Power Button
     function togglePower(forceState) {
       isPoweredOn = typeof forceState === "boolean" ? forceState : !isPoweredOn;
       tvStage.classList.toggle("tv-off", !isPoweredOn);
       powerBtn.textContent = isPoweredOn ? "⏻ Power" : "⏻ Turn On TV";
       if (!isPoweredOn) {
-        tvPlayerFrame.src = "";
+        if (ytReady && ytPlayer.stopVideo) ytPlayer.stopVideo();
+        archiveFrame.src = "";
         tvNativeVideo.pause();
+      } else if (isSearchMode && lastQuery) {
+        searchAnything(lastQuery);
       } else {
-        selectItem(currentIndex);
+        playPresetChannel(currentChannelIndex);
       }
     }
 
     powerBtn.addEventListener("click", () => togglePower());
 
-    // Channel Switchers
+    // Remote Prev / Next Buttons
     prevChBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
-      const next = (currentIndex - 1 + activeList.length) % activeList.length;
-      selectItem(next);
+      if (isSearchMode) {
+        prevResultBtn.click();
+      } else {
+        playPresetChannel((currentChannelIndex - 1 + defaultChannels.length) % defaultChannels.length);
+      }
     });
 
     nextChBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
-      const next = (currentIndex + 1) % activeList.length;
-      selectItem(next);
+      if (isSearchMode) {
+        nextResultBtn.click();
+      } else {
+        playPresetChannel((currentChannelIndex + 1) % defaultChannels.length);
+      }
     });
 
-    // Fullscreen TV Video
+    // Fullscreen Video
     fullscreenBtn.addEventListener("click", () => {
       const target = document.querySelector(".video-viewport");
       if (!document.fullscreenElement) {
@@ -893,10 +940,9 @@
       document.getElementById("standbyClock").textContent = str;
     }
 
-    // Boot
     updateClock();
     setInterval(updateClock, 1000);
-    selectItem(0);
+    renderChannelCards();
   </script>
 </body>
 </html>
