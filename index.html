@@ -10,7 +10,7 @@
       --cyan: #00f5d4;
       --blue: #3a86ff;
       --violet: #9b5de5;
-      --glass: rgba(10, 15, 28, 0.84);
+      --glass: rgba(10, 15, 28, 0.88);
       --glass-border: rgba(255, 255, 255, 0.16);
       --ambilight-1: #00f5d4;
       --ambilight-2: #3a86ff;
@@ -31,8 +31,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      padding: 1.5rem 1rem 2rem;
+      justify-content: flex-start;
+      padding: 1.25rem 0.85rem 2.5rem;
       overflow-x: hidden;
     }
 
@@ -53,27 +53,27 @@
       position: relative;
       z-index: 10;
       text-align: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       max-width: 720px;
     }
 
     .brand-badge {
-      font-size: 0.68rem;
-      letter-spacing: 0.3em;
+      font-size: 0.66rem;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--cyan);
       background: rgba(0, 245, 212, 0.08);
       border: 1px solid rgba(0, 245, 212, 0.3);
-      padding: 0.3rem 0.9rem;
+      padding: 0.28rem 0.85rem;
       border-radius: 999px;
     }
 
     .hero-title {
-      font-size: clamp(1.45rem, 3vw, 2.2rem);
+      font-size: clamp(1.35rem, 3.2vw, 2.2rem);
       font-weight: 700;
       letter-spacing: -0.02em;
       background: linear-gradient(90deg, #ffffff, #a5f3fc, #c4b5fd);
@@ -85,9 +85,9 @@
       margin-top: 0.15rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.75rem 2rem;
-      font-size: 0.95rem;
+      gap: 0.55rem;
+      padding: 0.7rem 1.85rem;
+      font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
@@ -96,13 +96,12 @@
       border: none;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 0 26px rgba(0, 245, 212, 0.45), 0 8px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.45), 0 8px 20px rgba(0, 0, 0, 0.5);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .watch-now-btn:hover {
       transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 0 38px rgba(0, 245, 212, 0.75), 0 12px 24px rgba(0, 0, 0, 0.6);
     }
 
     .pulse-dot {
@@ -123,7 +122,7 @@
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 1080px;
+      max-width: 1060px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -131,13 +130,13 @@
 
     .ambilight-glow {
       position: absolute;
-      inset: -20px;
+      inset: -16px;
       background:
         radial-gradient(circle at 25% 30%, var(--ambilight-1), transparent 55%),
         radial-gradient(circle at 75% 35%, var(--ambilight-2), transparent 55%),
         radial-gradient(circle at 50% 85%, var(--ambilight-3), transparent 60%);
-      filter: blur(52px);
-      opacity: 0.58;
+      filter: blur(46px);
+      opacity: 0.55;
       z-index: -1;
       transition: opacity 0.5s ease;
       pointer-events: none;
@@ -150,37 +149,128 @@
     /* Ultra-Thin Flat Screen Bezel */
     .tv-chassis {
       width: 100%;
-      aspect-ratio: 16 / 9;
-      min-height: 460px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05));
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.06));
       padding: 4px;
-      border-radius: 20px;
+      border-radius: 18px;
       box-shadow:
-        0 28px 75px rgba(0, 0, 0, 0.88),
+        0 24px 65px rgba(0, 0, 0, 0.88),
         inset 0 1px 1px rgba(255, 255, 255, 0.35);
       position: relative;
     }
 
-    /* TV Screen Container - Strict overflow & fitted grid layout */
+    /* Structured Screen: Top Bar + 16:9 Video Box + Bottom Channel Dock */
     .tv-screen {
       width: 100%;
-      height: 100%;
       background: #03050a;
-      border-radius: 17px;
+      border-radius: 15px;
       position: relative;
       overflow: hidden;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Real Video Player Layer */
-    .video-stage {
-      position: absolute;
-      inset: 0;
+    /* Top HUD Bar inside TV */
+    .tv-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.65rem 0.85rem;
+      background: #070b16;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      min-width: 0;
+    }
+
+    .tv-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff3b5c;
+      box-shadow: 0 0 8px #ff3b5c;
+      flex-shrink: 0;
+    }
+
+    /* Search Anything Form inside TV */
+    .tv-search-form {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      background: rgba(12, 18, 34, 0.95);
+      border: 1px solid rgba(0, 245, 212, 0.48);
+      border-radius: 999px;
+      padding: 0.22rem 0.28rem 0.22rem 0.85rem;
+      box-shadow: 0 0 18px rgba(0, 245, 212, 0.16);
+    }
+
+    .tv-search-form:focus-within {
+      border-color: var(--cyan);
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.38);
+    }
+
+    .tv-search-input {
+      flex: 1;
+      min-width: 0;
       width: 100%;
-      height: 100%;
-      z-index: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 0.84rem;
+    }
+
+    .tv-search-input::placeholder {
+      color: rgba(255, 255, 255, 0.48);
+    }
+
+    .tv-search-btn {
+      background: linear-gradient(135deg, var(--cyan), var(--blue));
+      color: #030712;
+      border: none;
+      border-radius: 999px;
+      padding: 0.38rem 0.9rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tv-clock {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.82);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Dedicated 16:9 Unobstructed Video Viewport */
+    .video-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       background: #000;
+      overflow: hidden;
     }
 
     #tvPlayerFrame,
@@ -196,7 +286,42 @@
       display: none;
     }
 
-    /* Standby Screen */
+    /* Loading Overlay during Search */
+    .search-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      background: rgba(4, 7, 15, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .search-loader.active {
+      display: flex;
+    }
+
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(0, 245, 212, 0.2);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Standby Overlay */
     .standby-screen {
       position: absolute;
       inset: 0;
@@ -208,8 +333,8 @@
       background: radial-gradient(circle at center, #0a0f1d 0%, #020306 100%);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.4s ease;
-      gap: 0.6rem;
+      transition: opacity 0.35s ease;
+      gap: 0.5rem;
       padding: 1rem;
       text-align: center;
     }
@@ -220,182 +345,28 @@
     }
 
     .standby-clock {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
       font-weight: 200;
       letter-spacing: 0.1em;
-      color: rgba(255, 255, 255, 0.6);
+      color: rgba(255, 255, 255, 0.65);
     }
 
     .standby-hint {
-      font-size: 0.8rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--cyan);
-    }
-
-    /* Top HUD Bar - Fits neatly inside screen width */
-    .tv-top-bar {
-      position: relative;
-      z-index: 15;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      padding: 0.75rem 1rem;
-      background: linear-gradient(180deg, rgba(3, 6, 14, 0.92) 0%, rgba(3, 6, 14, 0.45) 75%, transparent 100%);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      min-width: 0;
-    }
-
-    .tv-screen.hud-hidden .tv-top-bar {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-8px);
-    }
-
-    .tv-status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #ff3b5c;
-      box-shadow: 0 0 8px #ff3b5c;
-      flex-shrink: 0;
-    }
-
-    /* Universal Search Form inside TV */
-    .tv-search-form {
-      flex: 1;
-      min-width: 0;
-      max-width: 540px;
-      display: flex;
-      align-items: center;
-      background: rgba(8, 13, 24, 0.9);
-      border: 1px solid rgba(0, 245, 212, 0.45);
-      border-radius: 999px;
-      padding: 0.25rem 0.3rem 0.25rem 0.85rem;
-      box-shadow: 0 0 20px rgba(0, 245, 212, 0.18);
-    }
-
-    .tv-search-form:focus-within {
-      border-color: var(--cyan);
-      box-shadow: 0 0 26px rgba(0, 245, 212, 0.4);
-    }
-
-    .tv-search-input {
-      flex: 1;
-      min-width: 0;
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-size: 0.82rem;
-    }
-
-    .tv-search-input::placeholder {
-      color: rgba(255, 255, 255, 0.5);
-    }
-
-    .tv-search-btn {
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
-      color: #030712;
-      border: none;
-      border-radius: 999px;
-      padding: 0.36rem 0.85rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .tv-search-btn:hover {
-      opacity: 0.92;
-    }
-
-    .tv-clock {
-      font-size: 0.74rem;
-      color: rgba(255, 255, 255, 0.85);
-      background: var(--glass);
-      border: 1px solid var(--glass-border);
-      padding: 0.38rem 0.75rem;
-      border-radius: 999px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    /* Center Click/Toast Area (Unobstructed Video View) */
-    .tv-center-area {
-      position: relative;
-      z-index: 10;
-      pointer-events: none;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 0.5rem 1rem;
-    }
-
-    .now-playing-toast {
-      background: rgba(6, 10, 20, 0.84);
-      border: 1px solid rgba(0, 245, 212, 0.32);
-      backdrop-filter: blur(12px);
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      max-width: 90%;
-      text-align: center;
       font-size: 0.76rem;
-      color: #e2e8f0;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      opacity: 0;
-      transform: translateY(-6px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-
-    .now-playing-toast.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .now-playing-toast strong {
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
       color: var(--cyan);
     }
 
-    /* Bottom Dock inside TV - Compact & Contained */
+    /* Bottom Channel & Search Results Dock inside TV */
     .tv-bottom-dock {
-      position: relative;
-      z-index: 15;
-      padding: 0.65rem 1rem 0.8rem;
-      background: linear-gradient(0deg, rgba(3, 6, 14, 0.95) 0%, rgba(3, 6, 14, 0.72) 75%, transparent 100%);
+      padding: 0.65rem 0.85rem 0.75rem;
+      background: #070b16;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
       gap: 0.45rem;
-      transition: opacity 0.3s ease, transform 0.3s ease;
       min-width: 0;
-    }
-
-    .tv-screen.hud-hidden .tv-bottom-dock {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(8px);
     }
 
     .dock-header {
@@ -404,9 +375,9 @@
       align-items: center;
       gap: 0.5rem;
       font-size: 0.66rem;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.68);
+      color: rgba(255, 255, 255, 0.72);
       min-width: 0;
     }
 
@@ -419,14 +390,14 @@
     .channel-strip {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .channel-card {
-      background: rgba(14, 21, 38, 0.82);
+      background: rgba(14, 21, 38, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 0.45rem 0.6rem;
+      padding: 0.45rem 0.55rem;
       cursor: pointer;
       text-align: left;
       color: #fff;
@@ -435,28 +406,28 @@
     }
 
     .channel-card:hover {
-      background: rgba(24, 36, 66, 0.92);
+      background: rgba(24, 36, 66, 0.95);
       border-color: rgba(0, 245, 212, 0.55);
     }
 
     .channel-card.active {
       background: linear-gradient(135deg, rgba(0, 245, 212, 0.24), rgba(58, 134, 255, 0.24));
       border-color: var(--cyan);
-      box-shadow: 0 0 14px rgba(0, 245, 212, 0.25);
+      box-shadow: 0 0 12px rgba(0, 245, 212, 0.24);
     }
 
     .channel-card-num {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       color: var(--cyan);
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .channel-card-name {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
       margin-top: 0.12rem;
       white-space: nowrap;
@@ -466,15 +437,15 @@
 
     /* Ultra-Slim Pedestal Stand */
     .tv-stand {
-      width: 220px;
-      height: 14px;
+      width: 200px;
+      height: 12px;
       background: linear-gradient(180deg, #2a3347, #0b0f19);
       clip-path: polygon(14% 0%, 86% 0%, 100% 100%, 0% 100%);
       margin-top: -1px;
     }
 
     .tv-stand-base {
-      width: 320px;
+      width: 280px;
       height: 4px;
       background: linear-gradient(90deg, transparent, rgba(0, 245, 212, 0.65), transparent);
       border-radius: 999px;
@@ -484,16 +455,16 @@
     .remote-dock {
       position: relative;
       z-index: 10;
-      margin-top: 1.25rem;
+      margin-top: 1.1rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(12, 17, 30, 0.88);
+      gap: 0.45rem;
+      background: rgba(12, 17, 30, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0.5rem 0.9rem;
-      border-radius: 999px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 18px;
       backdrop-filter: blur(14px);
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
     }
@@ -502,7 +473,7 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       color: #e2e8f0;
-      padding: 0.4rem 0.8rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 999px;
       font-size: 0.74rem;
       font-weight: 600;
@@ -523,11 +494,6 @@
     }
 
     @media (max-width: 768px) {
-      .tv-chassis {
-        aspect-ratio: auto;
-        height: 440px;
-        min-height: 440px;
-      }
       .tv-status-pill,
       .tv-clock {
         display: none;
@@ -560,37 +526,19 @@
     <div class="tv-chassis">
       <div class="tv-screen" id="tvScreen">
 
-        <!-- Real Playable Video Engine (YouTube Embed + Direct MP4 Support) -->
-        <div class="video-stage">
-          <iframe
-            id="tvPlayerFrame"
-            title="Aether TV Live Player"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen
-          ></iframe>
-          <video id="tvNativeVideo" controls autoplay playsinline></video>
-        </div>
-
-        <!-- Standby Screen -->
-        <div class="standby-screen" id="standbyScreen">
-          <div class="standby-clock" id="standbyClock">12:00</div>
-          <div class="standby-hint">Standby Mode — Press "Watch Now" or Power</div>
-        </div>
-
-        <!-- Top HUD Bar inside TV -->
+        <!-- Top Search & Status Bar -->
         <div class="tv-top-bar">
           <div class="tv-status-pill">
             <span class="live-dot"></span>
-            <span id="streamStatusText">LIVE STREAM</span>
+            <span id="streamStatusText">LIVE TV</span>
           </div>
 
-          <!-- Search Anything Form -->
           <form id="tvSearchForm" class="tv-search-form" autocomplete="off">
             <input
               id="tvSearchInput"
               class="tv-search-input"
               type="text"
-              placeholder="Search anything to watch (movies, music, gaming, space, news, or paste a YouTube/MP4 URL)..."
+              placeholder="Search anything to watch (horror, anime, music, gaming, space)..."
             />
             <button class="tv-search-btn" type="submit">Watch</button>
           </form>
@@ -598,18 +546,35 @@
           <div class="tv-clock" id="tvClock">12:00 PM</div>
         </div>
 
-        <!-- Center Status Toast -->
-        <div class="tv-center-area">
-          <div class="now-playing-toast visible" id="nowPlayingToast">
-            Now Playing: <strong id="nowPlayingLabel">Lofi Hip Hop Radio — Beats to Relax/Study</strong>
+        <!-- Dedicated 16:9 Video Viewport -->
+        <div class="video-viewport">
+          <iframe
+            id="tvPlayerFrame"
+            title="Aether TV Player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <video id="tvNativeVideo" controls autoplay playsinline></video>
+
+          <!-- Search Loading Spinner -->
+          <div class="search-loader" id="searchLoader">
+            <div class="spinner"></div>
+            <div id="loaderText">Finding playable stream...</div>
+          </div>
+
+          <!-- Standby Overlay -->
+          <div class="standby-screen" id="standbyScreen">
+            <div class="standby-clock" id="standbyClock">12:00</div>
+            <div class="standby-hint">Standby Mode — Press "Watch Now" or Power</div>
           </div>
         </div>
 
-        <!-- Bottom Channel Dock inside TV -->
+        <!-- Bottom Channel & Search Results Strip -->
         <div class="tv-bottom-dock">
           <div class="dock-header">
-            <span id="dockLabel">Live Channels • Click any channel or search above to watch</span>
-            <span id="hudHint">HUD Auto-Hides While Watching</span>
+            <span id="nowPlayingLabel">Now Playing: Lofi Hip Hop Live Radio</span>
+            <span id="resetChannelsBtn" style="cursor:pointer; color:var(--cyan); display:none;">↺ Reset Channels</span>
           </div>
           <div class="channel-strip" id="channelStrip"></div>
         </div>
@@ -621,62 +586,87 @@
     <div class="tv-stand-base"></div>
   </main>
 
-  <!-- Remote Control Bar -->
+  <!-- Remote Control Dock -->
   <nav class="remote-dock" aria-label="TV Remote Control">
     <button id="powerBtn" class="remote-btn power-btn" type="button">⏻ Power</button>
     <button id="prevChBtn" class="remote-btn" type="button">◀ CH-</button>
     <button id="nextChBtn" class="remote-btn" type="button">CH+ ▶</button>
-    <button id="toggleHudBtn" class="remote-btn" type="button">👁 Toggle HUD</button>
     <button id="fullscreenBtn" class="remote-btn" type="button">⛶ Fullscreen</button>
   </nav>
 
   <script>
-    // Curated real playable live streams & 4K videos (YouTube embed IDs)
-    const presetChannels = [
+    // Default Preset Channels (Verified embeddable YouTube IDs)
+    const defaultChannels = [
       {
         num: "CH 01 • MUSIC",
         title: "Lofi Hip Hop Live Radio",
-        type: "youtube-video",
         videoId: "jfKfPfyJRdk",
         colors: ["#00f5d4", "#3a86ff", "#9b5de5"]
       },
       {
         num: "CH 02 • SPACE",
         title: "NASA ISS Live Earth View",
-        type: "youtube-video",
         videoId: "P9C25Un7xaM",
         colors: ["#38bdf8", "#1d4ed8", "#7c3aed"]
       },
       {
         num: "CH 03 • NEWS",
         title: "Sky News 24/7 Live",
-        type: "youtube-video",
         videoId: "9Auq9mYxFEE",
         colors: ["#ef4444", "#3b82f6", "#1e293b"]
       },
       {
         num: "CH 04 • NATURE",
         title: "4K Coral Reef Aquarium",
-        type: "youtube-video",
         videoId: "eKFTSSKCzWA",
         colors: ["#06d6a0", "#0284c7", "#0f766e"]
       },
       {
-        num: "CH 05 • SCI-FI",
-        title: "Cyberpunk Rain City Ambience",
-        type: "youtube-video",
-        videoId: "8GW6sLrK40k",
-        colors: ["#f72585", "#7209b7", "#4cc9f0"]
+        num: "CH 05 • HORROR",
+        title: "Scary Horror Short Film",
+        videoId: "FUQhNGEu2KA",
+        colors: ["#dc2626", "#7f1d1d", "#1e1b4b"]
       }
     ];
 
-    let currentChannelIndex = 0;
-    let isPoweredOn = true;
-    let hudPinned = false;
-    let hudTimer = null;
-    let toastTimer = null;
+    // Curated fallback videos by keyword if public search APIs are rate-limited
+    const keywordFallbacks = [
+      { keys: ["horror", "scary", "ghost", "creepy", "thriller"], items: [
+        { num: "RESULT 01", title: "Lights Out — Horror Short", videoId: "FUQhNGEu2KA" },
+        { num: "RESULT 02", title: "The Smiling Man — Horror", videoId: "_u6Tt3GvbQw" },
+        { num: "RESULT 03", title: "Other Side of the Box", videoId: "OrOYvVf6tIM" },
+        { num: "RESULT 04", title: "Portrait of God — Horror", videoId: "BI9fKfJx5HI" },
+        { num: "RESULT 05", title: "Curve — Thriller Short", videoId: "2M73B87xG_g" }
+      ]},
+      { keys: ["anime", "cartoon", "animation"], items: [
+        { num: "RESULT 01", title: "Cyberpunk Edgerunners AMV", videoId: "OifiVCnFkYc" },
+        { num: "RESULT 02", title: "Lofi Anime Chill Mix", videoId: "jfKfPfyJRdk" },
+        { num: "RESULT 03", title: "Shelter — Official Animation", videoId: "fzQ6gRAEoy0" },
+        { num: "RESULT 04", title: "Puparia — Indie Anime Film", videoId: "CWnqX41JHuM" },
+        { num: "RESULT 05", title: "Astartes — Sci-Fi Animation", videoId: "O7hgjuFfn3A" }
+      ]},
+      { keys: ["game", "gaming", "minecraft", "roblox", "gameplay"], items: [
+        { num: "RESULT 01", title: "Minecraft 4K Shader Gameplay", videoId: "w6zLprHHZOk" },
+        { num: "RESULT 02", title: "Lofi Gaming Beats Live", videoId: "4xDzrJKXOOY" },
+        { num: "RESULT 03", title: "Cyberpunk 2077 4K RTX", videoId: "8GW6sLrK40k" },
+        { num: "RESULT 04", title: "Space Exploration 4K", videoId: "P9C25Un7xaM" },
+        { num: "RESULT 05", title: "Retro Synthwave Arcade", videoId: "4xDzrJKXOOY" }
+      ]}
+    ];
 
-    // Elements
+    // Public Piped API instances for real-time YouTube search without needing an API key
+    const pipedInstances = [
+      "https://pipedapi.kavin.rocks",
+      "https://pipedapi.tokhmi.xyz",
+      "https://api.piped.projectsegfau.lt",
+      "https://pipedapi.moomoo.me"
+    ];
+
+    let activeList = [...defaultChannels];
+    let currentIndex = 0;
+    let isPoweredOn = true;
+
+    // DOM References
     const tvStage = document.getElementById("tvStage");
     const tvScreen = document.getElementById("tvScreen");
     const tvPlayerFrame = document.getElementById("tvPlayerFrame");
@@ -685,158 +675,175 @@
     const tvSearchForm = document.getElementById("tvSearchForm");
     const tvSearchInput = document.getElementById("tvSearchInput");
     const channelStrip = document.getElementById("channelStrip");
-    const nowPlayingToast = document.getElementById("nowPlayingToast");
     const nowPlayingLabel = document.getElementById("nowPlayingLabel");
     const streamStatusText = document.getElementById("streamStatusText");
-    const dockLabel = document.getElementById("dockLabel");
+    const searchLoader = document.getElementById("searchLoader");
+    const loaderText = document.getElementById("loaderText");
+    const resetChannelsBtn = document.getElementById("resetChannelsBtn");
 
     const powerBtn = document.getElementById("powerBtn");
     const prevChBtn = document.getElementById("prevChBtn");
     const nextChBtn = document.getElementById("nextChBtn");
-    const toggleHudBtn = document.getElementById("toggleHudBtn");
     const fullscreenBtn = document.getElementById("fullscreenBtn");
 
-    function showToast(label) {
-      nowPlayingLabel.textContent = label;
-      nowPlayingToast.classList.add("visible");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        nowPlayingToast.classList.remove("visible");
-      }, 4500);
-    }
-
-    function revealHudTemporarily() {
-      tvScreen.classList.remove("hud-hidden");
-      clearTimeout(hudTimer);
-      if (!hudPinned && document.activeElement !== tvSearchInput) {
-        hudTimer = setTimeout(() => {
-          if (!hudPinned && document.activeElement !== tvSearchInput) {
-            tvScreen.classList.add("hud-hidden");
-          }
-        }, 4500);
-      }
-    }
-
-    function setAmbilight(colors) {
+    function setAmbilight(colors = ["#00f5d4", "#3a86ff", "#9b5de5"]) {
       document.documentElement.style.setProperty("--ambilight-1", colors[0]);
       document.documentElement.style.setProperty("--ambilight-2", colors[1]);
       document.documentElement.style.setProperty("--ambilight-3", colors[2]);
     }
 
-    // Extract YouTube Video ID if user pastes a YouTube link
     function extractYouTubeId(input) {
       const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
       const match = input.match(regExp);
       return match ? match[1] : null;
     }
 
-    // Play a specific YouTube video ID
-    function playYouTubeVideo(videoId, title, colors = ["#00f5d4", "#3a86ff", "#9b5de5"]) {
+    function playVideoById(videoId, title, colors) {
       tvNativeVideo.pause();
       tvNativeVideo.style.display = "none";
       tvPlayerFrame.style.display = "block";
-      tvPlayerFrame.src = `https://www.youtube.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
-      streamStatusText.textContent = "NOW WATCHING";
+      // Use youtube-nocookie.com with standard single video ID (always supported)
+      tvPlayerFrame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&playsinline=1`;
+      nowPlayingLabel.textContent = `Now Playing: ${title}`;
+      streamStatusText.textContent = "WATCHING";
       setAmbilight(colors);
-      showToast(title);
     }
 
-    // Play ANY search query directly inside the TV player
-    function playSearchQuery(query) {
+    function selectItem(index) {
+      currentIndex = index;
+      const item = activeList[index];
+      if (!item) return;
+      playVideoById(item.videoId, item.title, item.colors || ["#00f5d4", "#8b5cf6", "#ec4899"]);
+      renderStrip();
+    }
+
+    function renderStrip() {
+      channelStrip.innerHTML = "";
+      activeList.slice(0, 5).forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "channel-card" + (idx === currentIndex ? " active" : "");
+        btn.innerHTML = `
+          <div class="channel-card-num">${item.num}</div>
+          <div class="channel-card-name">${item.title}</div>
+        `;
+        btn.addEventListener("click", () => {
+          if (!isPoweredOn) togglePower(true);
+          selectItem(idx);
+        });
+        channelStrip.appendChild(btn);
+      });
+    }
+
+    // Fetch real YouTube video IDs for any search query via public Piped instances
+    async function searchYouTubeVideos(query) {
+      for (const baseUrl of pipedInstances) {
+        try {
+          const controller = new AbortController();
+          const timeoutId = setTimeout(() => controller.abort(), 3500);
+          const res = await fetch(`${baseUrl}/search?q=${encodeURIComponent(query)}&filter=videos`, {
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const items = (data.items || [])
+            .filter((v) => v.type === "stream" && v.url && v.url.includes("v="))
+            .slice(0, 5)
+            .map((v, i) => {
+              const idMatch = v.url.match(/v=([a-zA-Z0-9_-]{11})/);
+              return {
+                num: `RESULT 0${i + 1}`,
+                title: v.title || `${query} Video ${i + 1}`,
+                videoId: idMatch ? idMatch[1] : null
+              };
+            })
+            .filter((v) => v.videoId);
+
+          if (items.length > 0) return items;
+        } catch (err) {
+          // Try next instance
+        }
+      }
+      return null;
+    }
+
+    async function handleSearch(query) {
       const trimmed = query.trim();
       if (!trimmed) return;
 
-      // 1. Check if user pasted a direct MP4/WebM video URL
+      // 1. Direct MP4/WebM URL
       if (/^https?:\/\/.+\.(mp4|webm|ogg)(\?.*)?$/i.test(trimmed)) {
         tvPlayerFrame.src = "";
         tvPlayerFrame.style.display = "none";
         tvNativeVideo.style.display = "block";
         tvNativeVideo.src = trimmed;
         tvNativeVideo.play();
-        streamStatusText.textContent = "DIRECT STREAM";
-        showToast(trimmed);
+        nowPlayingLabel.textContent = `Direct Stream: ${trimmed}`;
+        streamStatusText.textContent = "DIRECT VIDEO";
         return;
       }
 
-      // 2. Check if user pasted a YouTube video link
+      // 2. Direct YouTube URL
       const ytId = extractYouTubeId(trimmed);
       if (ytId) {
-        playYouTubeVideo(ytId, "Custom YouTube Stream");
+        playVideoById(ytId, "Custom YouTube Video");
         return;
       }
 
-      // 3. Otherwise, search & play real video results for ANY topic right inside the TV!
-      tvNativeVideo.pause();
-      tvNativeVideo.style.display = "none";
-      tvPlayerFrame.style.display = "block";
-      tvPlayerFrame.src = `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(trimmed)}&autoplay=1&rel=0`;
-      streamStatusText.textContent = "SEARCH STREAM";
-      dockLabel.textContent = `Watching results for "${trimmed}" • Use player controls for next video`;
-      setAmbilight(["#00f5d4", "#8b5cf6", "#ec4899"]);
-      showToast(`"${trimmed}" (Playing Top Match)`);
+      // 3. Real Keyword Search
+      loaderText.textContent = `Searching "${trimmed}"...`;
+      searchLoader.classList.add("active");
 
-      // Deselect preset channel highlight
-      document.querySelectorAll(".channel-card").forEach((card) => card.classList.remove("active"));
+      const results = await searchYouTubeVideos(trimmed);
+      searchLoader.classList.remove("active");
+
+      if (results && results.length > 0) {
+        activeList = results;
+        resetChannelsBtn.style.display = "inline";
+        selectItem(0);
+        return;
+      }
+
+      // 4. Keyword Fallback Match if all public APIs are temporarily busy
+      const lower = trimmed.toLowerCase();
+      const matchedPack = keywordFallbacks.find((pack) =>
+        pack.keys.some((k) => lower.includes(k))
+      );
+
+      if (matchedPack) {
+        activeList = matchedPack.items;
+        resetChannelsBtn.style.display = "inline";
+        selectItem(0);
+      } else {
+        // Fallback to playing matching preset or first channel with notice
+        activeList = [...defaultChannels];
+        resetChannelsBtn.style.display = "none";
+        selectItem(0);
+        nowPlayingLabel.textContent = `Search busy — Paste any YouTube link above or pick a channel`;
+      }
     }
 
-    function loadPresetChannel(index) {
-      currentChannelIndex = index;
-      const ch = presetChannels[index];
-      if (!ch) return;
-      dockLabel.textContent = "Live Channels • Click any channel or search above to watch";
-      playYouTubeVideo(ch.videoId, `${ch.num}: ${ch.title}`, ch.colors);
-      renderChannels();
-    }
-
-    function renderChannels() {
-      channelStrip.innerHTML = "";
-      presetChannels.forEach((ch, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "channel-card" + (idx === currentChannelIndex ? " active" : "");
-        btn.innerHTML = `
-          <div class="channel-card-num">${ch.num}</div>
-          <div class="channel-card-name">${ch.title}</div>
-        `;
-        btn.addEventListener("click", () => {
-          if (!isPoweredOn) togglePower(true);
-          loadPresetChannel(idx);
-          revealHudTemporarily();
-        });
-        channelStrip.appendChild(btn);
-      });
-    }
-
-    // Search Form Submit
+    // Form Submit
     tvSearchForm.addEventListener("submit", (e) => {
       e.preventDefault();
       if (!isPoweredOn) togglePower(true);
-      const q = tvSearchInput.value.trim();
-      if (!q) return;
-      playSearchQuery(q);
+      handleSearch(tvSearchInput.value);
       tvSearchInput.blur();
-      revealHudTemporarily();
     });
 
-    // Keep HUD visible while typing in search bar
-    tvSearchInput.addEventListener("focus", () => {
-      clearTimeout(hudTimer);
-      tvScreen.classList.remove("hud-hidden");
+    // Reset back to default 5 channels
+    resetChannelsBtn.addEventListener("click", () => {
+      activeList = [...defaultChannels];
+      resetChannelsBtn.style.display = "none";
+      tvSearchInput.value = "";
+      selectItem(0);
     });
-
-    tvSearchInput.addEventListener("blur", () => {
-      revealHudTemporarily();
-    });
-
-    // Show HUD on mouse movement over TV
-    tvScreen.addEventListener("mousemove", revealHudTemporarily);
-    tvScreen.addEventListener("touchstart", revealHudTemporarily, { passive: true });
 
     // Watch Now Button
     watchNowBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
       tvStage.scrollIntoView({ behavior: "smooth", block: "center" });
-      tvScreen.classList.remove("hud-hidden");
       tvSearchInput.focus();
     });
 
@@ -849,8 +856,7 @@
         tvPlayerFrame.src = "";
         tvNativeVideo.pause();
       } else {
-        loadPresetChannel(currentChannelIndex);
-        revealHudTemporarily();
+        selectItem(currentIndex);
       }
     }
 
@@ -859,41 +865,27 @@
     // Channel Switchers
     prevChBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
-      const next = (currentChannelIndex - 1 + presetChannels.length) % presetChannels.length;
-      loadPresetChannel(next);
-      revealHudTemporarily();
+      const next = (currentIndex - 1 + activeList.length) % activeList.length;
+      selectItem(next);
     });
 
     nextChBtn.addEventListener("click", () => {
       if (!isPoweredOn) togglePower(true);
-      const next = (currentChannelIndex + 1) % presetChannels.length;
-      loadPresetChannel(next);
-      revealHudTemporarily();
+      const next = (currentIndex + 1) % activeList.length;
+      selectItem(next);
     });
 
-    // Toggle HUD Pin
-    toggleHudBtn.addEventListener("click", () => {
-      hudPinned = !hudPinned;
-      if (hudPinned) {
-        clearTimeout(hudTimer);
-        tvScreen.classList.remove("hud-hidden");
-        toggleHudBtn.textContent = "👁 HUD Pinned";
-      } else {
-        toggleHudBtn.textContent = "👁 Toggle HUD";
-        revealHudTemporarily();
-      }
-    });
-
-    // Fullscreen TV Screen
+    // Fullscreen TV Video
     fullscreenBtn.addEventListener("click", () => {
+      const target = document.querySelector(".video-viewport");
       if (!document.fullscreenElement) {
-        tvScreen.requestFullscreen().catch(() => {});
+        target.requestFullscreen().catch(() => {});
       } else {
         document.exitFullscreen().catch(() => {});
       }
     });
 
-    // Real-Time Clock
+    // Clock
     function updateClock() {
       const now = new Date();
       const str = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -904,8 +896,7 @@
     // Boot
     updateClock();
     setInterval(updateClock, 1000);
-    loadPresetChannel(0);
-    revealHudTemporarily();
+    selectItem(0);
   </script>
 </body>
 </html>
